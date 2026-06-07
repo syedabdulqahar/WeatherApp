@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmos — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-visuals" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="grain"></span>
+  </div>
+
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </span>
+        <h1 class="brand-name">Atmos</h1>
+      </div>
+      <button id="themeBtn" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="search-section">
+      <div class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" placeholder="Search city…" spellcheck="false" aria-label="City name">
+        <button class="search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+      <button class="location-btn" id="locationBtn" aria-label="Use my location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+        </svg>
+        <span>My location</span>
+      </button>
+    </section>
+
+    <div class="error" role="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+      </svg>
+      <p></p>
+    </div>
+
+    <div class="loader" aria-live="polite" aria-busy="false" aria-hidden="true">
+      <div class="loader-ring"></div>
+      <p>Fetching weather…</p>
+    </div>
+
+    <section class="empty-state">
+      <div class="empty-illustration" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="45" r="22" fill="url(#sunGrad)" opacity="0.9"/>
+          <path d="M30 75 Q60 55 90 75" stroke="url(#cloudGrad)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M20 88 Q50 68 80 88 Q95 78 105 88" stroke="url(#cloudGrad)" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <defs>
+            <linearGradient id="sunGrad" x1="38" y1="23" x2="82" y2="67">
+              <stop stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/>
+            </linearGradient>
+            <linearGradient id="cloudGrad" x1="20" y1="70" x2="105" y2="90">
+              <stop stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h2>Discover the weather</h2>
+      <p>Search for any city or use your current location to see live conditions.</p>
+    </section>
+
+    <section class="weather">
+      <div class="weather-hero">
+        <div class="weather-icon" aria-hidden="true"></div>
+        <div class="weather-main">
+          <p class="condition"></p>
+          <h2 class="temp"><span class="temp-value">—</span><span class="temp-unit">°C</span></h2>
+          <p class="feels-like">Feels like <span>—</span></p>
+        </div>
+      </div>
+
+      <div class="location-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <h3 class="city">—</h3>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon humidity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value humidity">—</span>
+            <span class="stat-label">Humidity</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon wind-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value wind">—</span>
+            <span class="stat-label">Wind</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon pressure-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value pressure">—</span>
+            <span class="stat-label">Pressure</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon visibility-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value visibility">—</span>
+            <span class="stat-label">Visibility</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
